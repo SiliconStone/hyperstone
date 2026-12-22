@@ -12,7 +12,7 @@ class BaseStdCall(StackCall):
     def __iter__(self) -> Iterator[Argument]:
         for var in super(BaseStdCall, self).__iter__():
             if isinstance(var, Stack):
-                var = Stack(var.offset, is_reversed=True, needs_cleanup=self.do_cleanup)
+                var = Stack(var.offset, needs_cleanup=self.do_cleanup)
             yield var
 
 
